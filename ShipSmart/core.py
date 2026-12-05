@@ -45,7 +45,20 @@ def build_index(records, key):
     Example: records with ids A, B, A  ->  ({"A": ..., "B": ...}, ["A"])
     Target: expected O(n) time.
     """
-    raise NotImplementedError("Part 1: build_index")
+    index = {}
+    duplicates = []
+    seen_dups = set()
+
+    for record in records:
+        k = record[key]
+        if k not in index:
+            index[k] = record
+        elif k not in seen_dups:
+            seen_dups.add(k)
+            duplicates.append(k)
+
+    return index, duplicates
+    # raise NotImplementedError("Part 1: build_index")
 
 
 # =====================================================================
@@ -61,7 +74,35 @@ def merge_sort(items, key=lambda x: x):
               (when the keys are equal, take from the LEFT half -> stable)
     Target: O(n log n).
     """
-    raise NotImplementedError("Part 2: merge_sort")
+    n = len(items)
+    if n <= 1:
+        return list(items)
+
+    mid = n // 2
+    left = merge_sort(items[:mid], key)
+    right = merge_sort(items[mid:], key)
+
+    merged = []
+    i = 0
+    j = 0
+    while i < len(left) and j < len(right):
+        if key(left[i]) <= key(right[j]):
+            merged.append(left[i])
+            i += 1
+        else:
+            merged.append(right[j])
+            j += 1
+
+    while i < len(left):
+        merged.append(left[i])
+        i += 1
+
+    while j < len(right):
+        merged.append(right[j])
+        j += 1
+
+    return merged
+    # raise NotImplementedError("Part 2: merge_sort")
 
 
 def lower_bound(sorted_items, target, key=lambda x: x):
@@ -73,7 +114,18 @@ def lower_bound(sorted_items, target, key=lambda x: x):
     Example: [1, 3, 3, 5, 9] with target 3 -> 1,  target 4 -> 3,  target 10 -> 5
     Target: O(log n).  Keep two pointers lo, hi and halve the range each step.
     """
-    raise NotImplementedError("Part 2: lower_bound")
+    lo = 0
+    hi = len(sorted_items)
+
+    while lo < hi:
+        mid = (lo + hi) // 2
+        if key(sorted_items[mid]) >= target:
+            hi = mid
+        else:
+            lo = mid + 1
+
+    return lo
+    # raise NotImplementedError("Part 2: lower_bound")
 
 
 # =====================================================================
@@ -98,18 +150,62 @@ class MinHeap:
 
     def push(self, priority, item):
         """Add an item. Append at the end, then 'bubble up'. O(log n)."""
-        raise NotImplementedError("Part 3: MinHeap.push")
+        entry = (priority, self._count, item)
+        self._count += 1
+        self._a.append(entry)
+
+        idx = len(self._a) - 1
+        while idx > 0:
+            parent = (idx - 1) // 2
+            if self._a[idx][:2] < self._a[parent][:2]:
+                self._a[idx], self._a[parent] = self._a[parent], self._a[idx]
+                idx = parent
+            else:
+                break
+        # raise NotImplementedError("Part 3: MinHeap.push")
 
     def peek(self):
         """Return (priority, item) with the smallest priority without removing it.
         Raise IndexError if the heap is empty. O(1)."""
-        raise NotImplementedError("Part 3: MinHeap.peek")
+        if not self._a:
+            raise IndexError("peek from empty heap")
+        top = self._a[0]
+        return (top[0], top[2])
+        # raise NotImplementedError("Part 3: MinHeap.peek")
 
     def pop(self):
         """Remove and return (priority, item) with the smallest priority.
         Move the last entry to the top, then 'bubble down'.
         Raise IndexError if the heap is empty. O(log n)."""
-        raise NotImplementedError("Part 3: MinHeap.pop")
+        if not self._a:
+            raise IndexError("pop from empty heap")
+
+        top = self._a[0]
+        result = (top[0], top[2])
+        last = self._a.pop()
+
+        if self._a:
+            self._a[0] = last
+            idx = 0
+            n = len(self._a)
+            while True:
+                left = 2 * idx + 1
+                right = left + 1
+                smallest = idx
+
+                if left < n and self._a[left][:2] < self._a[smallest][:2]:
+                    smallest = left
+                if right < n and self._a[right][:2] < self._a[smallest][:2]:
+                    smallest = right
+
+                if smallest != idx:
+                    self._a[idx], self._a[smallest] = self._a[smallest], self._a[idx]
+                    idx = smallest
+                else:
+                    break
+
+        return result
+        # raise NotImplementedError("Part 3: MinHeap.pop")
 
 
 # =====================================================================
