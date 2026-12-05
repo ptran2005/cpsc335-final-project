@@ -203,7 +203,7 @@ class MinHeap:
                     idx = smallest
                 else:
                     break
-
+                    
         return result
         # raise NotImplementedError("Part 3: MinHeap.pop")
 
