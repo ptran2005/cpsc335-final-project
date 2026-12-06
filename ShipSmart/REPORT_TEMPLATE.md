@@ -3,17 +3,18 @@
 Export this file as a PDF named `Report_<Theme>_<LastName1>_<LastName2>.pdf` and submit it on Canvas.
 
 ## 1. Team and project
-- Project option: GridRestore / ShipSmart / BloodLink
-- Student A (Parts 1, 2, 3, 7):
+- Project option: ShipSmart 
+- Phat Tran 
 - Student B (Parts 4, 5, 6):
-- Why we chose this project (2-3 sentences):
+- Arianna Washington 
+- Our team selected ShipSmart because it allowed us to tackle real world engineering problems that build on managing constraints and route optimization. 
 
 ## 2. Links
-- Live app (Streamlit Community Cloud): https://
-- GitHub repository: https://
+- Live app (Streamlit Community Cloud): https://shipsmart-cpsc335-t2ueq393rwuhuvyhxkfhcw.streamlit.app/
+- GitHub repository:https://github.com/ptran2005/shipsmart-cpsc335.git
 
 ## 3. Self-check result
-Paste a screenshot of `python check_project.py` (the summary lines).
+![alt text](<Screenshot 2026-12-05 at 10.47.58 PM-1.png>)
 
 ## 4. Big-O table
 | Part | Function | Time complexity | One sentence: why |
@@ -51,3 +52,5 @@ Two limitations of your app or of the simulated data.
 Each student writes 2-3 sentences on what they built and tested.
 
 Phat Tran - I developed the core algorithms for ShipSmart. I implemented greedy and dynamic programming algorithms, and graph traversal. I helped with string-matching and shortest route.
+
+Arianna Washington - I completed the final report, deployment and live demonstration. I was able to analyze the application and the functions of each role in the project as a whole. 
