@@ -5,7 +5,7 @@ Export this file as a PDF named `Report_<Theme>_<LastName1>_<LastName2>.pdf` and
 ## 1. Team and project
 - Project option: ShipSmart 
 - Phat Tran 
-- Student B (Parts 4, 5, 6):
+- Kevin Lam
 - Arianna Washington 
 - Our team selected ShipSmart because it allowed us to tackle real world engineering problems that build on managing constraints and route optimization. 
 
@@ -72,3 +72,5 @@ Each student writes 2-3 sentences on what they built and tested.
 Phat Tran - I developed the core algorithms for ShipSmart. I implemented greedy and dynamic programming algorithms, and graph traversal. I helped with string-matching and shortest route.
 
 Arianna Washington - I completed the final report, deployment and live demonstration. I was able to analyze the application and the functions of each role in the project as a whole. 
+
+Kevin Lam - I built the basic index, merge sort, lower bound as well as minheap which is used for priority queue while merge sort and lower bound is divide and conquer short along with binary search
