@@ -490,7 +490,65 @@ def kmp_search(text, pattern):
     2) scan the text once, never moving backwards in the text
     Target: O(n + m).  Do not use str.find, str.index, `in` on strings, or re.
     """
-    raise NotImplementedError("Part 7: kmp_search")
+    # Handle an empty pattern
+    if len(pattern) == 0:
+        return []
+
+    # Initialize variables
+    n = len(text)
+    m = len(pattern)
+    matches = []
+    fail = [0] * m
+
+    # Build the failure table
+    length = 0
+    i = 1
+
+    while i < m:
+
+        # Check for matching characters
+        if pattern[i] == pattern[length]:
+            length += 1
+            fail[i] = length
+            i += 1
+
+        # Fall back to a shorter prefix
+        elif length > 0:
+            length = fail[length - 1]
+
+        # No matching prefix
+        else:
+            fail[i] = 0
+            i += 1
+
+    # Initialize text and pattern positions
+    i = 0
+    j = 0
+
+    # Search through the text
+    while i < n:
+
+        # Check for matching characters
+        if text[i] == pattern[j]:
+            i += 1
+            j += 1
+
+            # Record a complete match
+            if j == m:
+                matches.append(i - m)
+
+                # Continue searching for overlapping matches
+                j = fail[j - 1]
+
+        # Use the failure table on a mismatch
+        elif j > 0:
+            j = fail[j - 1]
+
+        # Move to the next character
+        else:
+            i += 1
+
+    return matches
 
 
 # =====================================================================
@@ -510,7 +568,29 @@ def tour_brute_force(start, stops, dist):
     (do not repeat start at the end). If stops is empty return ([start], 0).
     Target: O(n!) - only for about 9 stops or fewer.
     """
-    raise NotImplementedError("Part 8: tour_brute_force")
+    # Handle empty stops
+    if not stops:
+        return [start], 0
+
+    # Initialize the best route
+    best_order = []
+    best_cost = float("inf")
+
+    # Try every possible order of stops
+    for stop_order in permutations(stops):
+
+        # Add the starting location
+        order = [start] + list(stop_order)
+
+        # Calculate the total route cost
+        cost = tour_cost(order, dist)
+
+        # Keep the better route
+        if cost < best_cost:
+            best_cost = cost
+            best_order = order
+
+    return best_order, best_cost
 
 
 def tour_heuristic(start, stops, dist):
@@ -522,7 +602,61 @@ def tour_heuristic(start, stops, dist):
        reversal helps
     Return (order, cost) in the same format as tour_brute_force.
     """
-    raise NotImplementedError("Part 8: tour_heuristic")
+    # Handle empty stops
+    if not stops:
+        return [start], 0
+
+    # Initialize the route
+    order = [start]
+    unvisited = list(stops)
+    current = start
+
+    # Build the route using nearest neighbor
+    while unvisited:
+
+        nearest = unvisited[0]
+
+        # Find the closest unvisited stop
+        for stop in unvisited:
+            if dist[current][stop] < dist[current][nearest]:
+                nearest = stop
+
+        # Visit the nearest stop
+        order.append(nearest)
+        unvisited.remove(nearest)
+        current = nearest
+
+    # Calculate the initial route cost
+    best_cost = tour_cost(order, dist)
+
+    # Improve the route using 2-opt
+    improved = True
+
+    while improved:
+
+        improved = False
+
+        # Check every possible segment
+        for i in range(1, len(order) - 1):
+            for j in range(i + 1, len(order)):
+
+                # Reverse the selected segment
+                new_order = (
+                    order[:i]
+                    + order[i:j + 1][::-1]
+                    + order[j + 1:]
+                )
+
+                # Calculate the new route cost
+                new_cost = tour_cost(new_order, dist)
+
+                # Keep the route if it is better
+                if new_cost < best_cost:
+                    order = new_order
+                    best_cost = new_cost
+                    improved = True
+
+    return order, best_cost
 
 
 # =====================================================================
