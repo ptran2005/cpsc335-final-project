@@ -49,4 +49,5 @@ Two limitations of your app or of the simulated data.
 
 ## 9. Contributions
 Each student writes 2-3 sentences on what they built and tested.
+
 Phat Tran - I developed the core algorithms for ShipSmart. I implemented greedy and dynamic programming algorithms, and graph traversal. I helped with string-matching and shortest route.
