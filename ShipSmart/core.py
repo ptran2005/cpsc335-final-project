@@ -224,7 +224,28 @@ def greedy_select(items, capacity):
     Return (chosen_ids, total_value, total_weight), chosen_ids in the order taken.
     Target: O(n log n).
     """
-    raise NotImplementedError("Part 4: greedy_select")
+    # Initialize results
+    chosen_ids = []
+    total_value = 0
+    total_weight = 0
+
+    # Sort items by highest value-to-weight ratio
+    ordered_items = merge_sort(
+        items, key=lambda item: -(item["value"] / item["weight"])
+    )
+
+    # Go through each item in priority order
+    for item in ordered_items:
+
+        # Check if the item fits
+        if total_weight + item["weight"] <= capacity:
+
+            # Select the item and update totals
+            chosen_ids.append(item["id"])
+            total_value += item["value"]
+            total_weight += item["weight"]
+
+    return chosen_ids, total_value, total_weight
 
 
 # =====================================================================
@@ -242,7 +263,57 @@ def dp_select(items, capacity):
     Return (chosen_ids, total_value, total_weight). chosen_ids in the same order
     as the items list. Target: O(n * capacity) time.
     """
-    raise NotImplementedError("Part 5: dp_select")
+    # Initialize results
+    n = len(items)
+    chosen_ids = []
+    total_weight = 0
+
+    # Create the DP table
+    dp = [[0] * (capacity + 1) for _ in range(n + 1)]
+
+    # Go through each item
+    for i in range(1, n + 1):
+        item = items[i - 1]
+        weight = item["weight"]
+        value = item["value"]
+
+        # Check every possible capacity
+        for w in range(capacity + 1):
+
+            # Skip the current item
+            dp[i][w] = dp[i - 1][w]
+
+            # Check if the item fits
+            if weight <= w:
+
+                # Calculate the value of taking the item
+                take_value = value + dp[i - 1][w - weight]
+
+                # Keep the better choice
+                if take_value > dp[i][w]:
+                    dp[i][w] = take_value
+
+    # Find the maximum total value
+    total_value = dp[n][capacity]
+
+    # Backtrack to find the selected items
+    remaining_capacity = capacity
+
+    for i in range(n, 0, -1):
+
+        # Check if the item was selected
+        if dp[i][remaining_capacity] != dp[i - 1][remaining_capacity]:
+
+            item = items[i - 1]
+
+            chosen_ids.append(item["id"])
+            total_weight += item["weight"]
+            remaining_capacity -= item["weight"]
+
+    # Restore original item order
+    chosen_ids.reverse()
+
+    return chosen_ids, total_value, total_weight
 
 
 # =====================================================================
@@ -258,7 +329,30 @@ def bfs_reachable(graph, start, blocked_edge=None):
     Return a dict  node -> number of hops from start  for every reachable node
     (start itself has 0). Use collections.deque as the queue. Target: O(V + E).
     """
-    raise NotImplementedError("Part 6: bfs_reachable")
+    # Initialize reachable nodes and queue
+    reachable = {start: 0}
+    queue = deque([start])
+
+    # Continue until the queue is empty
+    while queue:
+        current = queue.popleft()
+
+        # Check each neighboring node
+        for neighbor, weight in graph.get(current, []):
+
+            # Skip the blocked edge in either direction
+            if blocked_edge == (current, neighbor):
+                continue
+
+            if blocked_edge == (neighbor, current):
+                continue
+
+            # Visit unvisited neighbors
+            if neighbor not in reachable:
+                reachable[neighbor] = reachable[current] + 1
+                queue.append(neighbor)
+
+    return reachable
 
 
 def dijkstra(graph, start):
@@ -269,7 +363,39 @@ def dijkstra(graph, start):
       prev[node] : the node just before it on that path (prev[start] = None)
     Only reachable nodes appear in dist and prev. Target: O((V + E) log V).
     """
-    raise NotImplementedError("Part 6: dijkstra")
+    # Initialize distances and previous nodes
+    dist = {start: 0}
+    prev = {start: None}
+
+    # Initialize the priority queue
+    heap = MinHeap()
+    heap.push(0, start)
+
+    # Continue until the heap is empty
+    while len(heap) > 0:
+
+        current_dist, current = heap.pop()
+
+        # Skip outdated distances
+        if current_dist > dist[current]:
+            continue
+
+        # Check each neighboring node
+        for neighbor, weight in graph.get(current, []):
+
+            new_dist = current_dist + weight
+
+            # Check if a shorter path was found
+            if neighbor not in dist or new_dist < dist[neighbor]:
+
+                # Update the shortest path
+                dist[neighbor] = new_dist
+                prev[neighbor] = current
+
+                # Add the updated node to the heap
+                heap.push(new_dist, neighbor)
+
+    return dist, prev
 
 
 def path_to(prev, target):
@@ -294,7 +420,61 @@ def mst_kruskal(nodes, edges):
     in different components. Return (tree_edges, total_cost), tree_edges as
     (u, v, cost) in the order added. Target: O(E log E).
     """
-    raise NotImplementedError("Part 6: mst_kruskal")
+    # Initialize results
+    tree_edges = []
+    total_cost = 0
+
+    # Initialize union-find
+    parent = {}
+    rank = {}
+
+    for node in nodes:
+        parent[node] = node
+        rank[node] = 0
+
+    # Find the root of a component
+    def find(node):
+        if parent[node] != node:
+            parent[node] = find(parent[node])
+
+        return parent[node]
+
+    # Combine two separate components
+    def union(u, v):
+        root_u = find(u)
+        root_v = find(v)
+
+        # Check if the nodes are already connected
+        if root_u == root_v:
+            return False
+
+        # Combine components by rank
+        if rank[root_u] < rank[root_v]:
+            parent[root_u] = root_v
+
+        elif rank[root_u] > rank[root_v]:
+            parent[root_v] = root_u
+
+        else:
+            parent[root_v] = root_u
+            rank[root_u] += 1
+
+        return True
+
+    # Sort edges by lowest cost
+    ordered_edges = merge_sort(
+        edges, key=lambda edge: edge[2]
+    )
+
+    # Go through each edge
+    for u, v, cost in ordered_edges:
+
+        # Select edges that do not create a cycle
+        if union(u, v):
+            tree_edges.append((u, v, cost))
+            total_cost += cost
+
+    return tree_edges, total_cost
 
 
 # =====================================================================
