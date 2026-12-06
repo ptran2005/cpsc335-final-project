@@ -57,14 +57,17 @@ A. Given the number of items is fixed, O(n*W) does match with the results. Since
 
 ## 6. Greedy vs dynamic programming
 Using your app, describe one setting where greedy loses to DP. Give the numbers from both, and explain in your own words why greedy's choice was worse.
+The greedy solution loses points and  picks items with highest value per unit of weight first. It does not look back after it has made a decision. It chose a high ratio item and did not have enough capacity left for the next good item. The DP solution considers all combinations of items for all capacities. It therefore found a better combination of items for the given capacity.
 
 ## 7. The NP-hard part
 - Up to how many stops does brute force finish in under 5 seconds on your laptop?
 - In one example, how far was the heuristic from the exact answer?
 - In 2-3 sentences: why can't we use brute force for 50 stops?
+Brute force tries every order of the stops and that under a heuristic pathway is fast but not guranteed to be precise. 
 
 ## 8. Limitations
 Two limitations of your app or of the simulated data.
+Gueristic isn't a guaranteed option to optimize and the key words tend to be wrong due to spelling errors. 
 
 ## 9. Contributions
 Each student writes 2-3 sentences on what they built and tested.
