@@ -19,18 +19,18 @@ Export this file as a PDF named `Report_<Theme>_<LastName1>_<LastName2>.pdf` and
 ## 4. Big-O table
 | Part | Function | Time complexity | One sentence: why |
 |---|---|---|---|
-| 1 | build_index | | |
-| 2 | merge_sort | | |
-| 2 | lower_bound | | |
-| 3 | MinHeap.push / pop | | |
-| 4 | greedy_select | | |
-| 5 | dp_select | | |
-| 6 | bfs_reachable | | |
-| 6 | dijkstra | | |
-| 6 | mst_kruskal | | |
-| 7 | kmp_search | | |
-| 8 | tour_brute_force | | |
-| 8 | tour_heuristic | | |
+| 1 | build_index | O(n)| There was only one review of the records and the all of the inserts are O(1). |
+| 2 | merge_sort | O (n log n) | Each level that merges cost approximately O(n) and is halved log n times. |
+| 2 | lower_bound | O (log n) |  Each loop will halve between lo and hi. |
+| 3 | MinHeap.push / pop | Both are O(log n) |  The tree height is log n. |
+| 4 | greedy_select | O(n log n) | The scan to select items is only O(n). |
+| 5 | dp_select | O(n*W) | The table has (n+1)x(W+1) cells and the backtrack adds only O(n). |
+| 6 | bfs_reachable | O(V+E) | All the nodes are entered into the queue only once and every edge is checked n times. |
+| 6 | dijkstra | O ((V+E)log V) | Each edge can result in one heap push or pop that will cost O(log V).|
+| 6 | mst_kruskal | O(E log E) |  All the links sorted by cost and then following by two separate groups. |
+| 7 | kmp_search | O(n+m) | the function spends time studying the pattern (m) and then reads the text from start to end (n)|
+| 8 | tour_brute_force | O(n*n!) | Every possible order of visting is tried and then added to the entire route. |
+| 8 | tour_heuristic | O(k*n^3) | The nearest stop is selected every time and with every stretch of the route the entire route is remeasured k times. |
 
 ## 5. Doubling test (Speed report tab)
 Run the doubling test for TWO functions. For each, paste the table (or a screenshot) and answer:
