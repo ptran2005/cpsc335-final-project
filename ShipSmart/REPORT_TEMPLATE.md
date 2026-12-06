@@ -14,7 +14,7 @@ Export this file as a PDF named `Report_<Theme>_<LastName1>_<LastName2>.pdf` and
 - GitHub repository:https://github.com/ptran2005/shipsmart-cpsc335.git
 
 ## 3. Self-check result
-![alt text](<Screenshot 2026-12-05 at 10.47.58 PM-1.png>)
+<img width="562" height="287" alt="Screenshot 2026-12-05 at 10 47 58 PM" src="https://github.com/user-attachments/assets/1c0cc70b-1314-48f0-864e-ac30efdf9e35" />
 
 ## 4. Big-O table
 | Part | Function | Time complexity | One sentence: why |
