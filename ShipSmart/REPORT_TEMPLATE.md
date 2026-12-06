@@ -34,8 +34,26 @@ Export this file as a PDF named `Report_<Theme>_<LastName1>_<LastName2>.pdf` and
 
 ## 5. Doubling test (Speed report tab)
 Run the doubling test for TWO functions. For each, paste the table (or a screenshot) and answer:
-- What ratio do you see when n doubles?
-- Does it match your Big-O? If not, why might that be?
+
+
+
+Doubling Test 1: Merge_sort
+Table: 
+
+What ratio do you see when n doubles?
+A. Around 2.0 on average amongst all four doublings. 2.2 was found at the larger and more reliable sizes. 
+
+Does it match your Big-O? If not, why might that be?
+A. It does match the O(n log n) given the doubling n should normally give a ratio of just over 2. 
+
+Doubling Test 2: dp_select
+Table: 
+
+What ratio do you see when n doubles?
+A. Here the average is 2.1 with the numbers of items being fixed at 40. 
+
+Does it match your Big-O? If not, why might that be?
+A. Given the number of items is fixed, O(n*W) does match with the results. Since W is linear, doubling W would give around double the time and that ratio would be just under 2.29. 
 
 ## 6. Greedy vs dynamic programming
 Using your app, describe one setting where greedy loses to DP. Give the numbers from both, and explain in your own words why greedy's choice was worse.
