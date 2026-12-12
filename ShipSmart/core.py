@@ -50,11 +50,11 @@ def build_index(records, key):
     seen_dups = set()
 
     for record in records:
-        k = record[key]
+        k = record[key] #loop through record
         if k not in index:
-            index[k] = record
+            index[k] = record #store record if its not alr in index k
         elif k not in seen_dups:
-            seen_dups.add(k)
+            seen_dups.add(k) #add k to dupe if its not in there yet
             duplicates.append(k)
 
     return index, duplicates
@@ -78,15 +78,15 @@ def merge_sort(items, key=lambda x: x):
     if n <= 1:
         return list(items)
 
-    mid = n // 2
-    left = merge_sort(items[:mid], key)
-    right = merge_sort(items[mid:], key)
+    mid = n // 2 #split into 2 halves left and right 
+    left = merge_sort(items[:mid], key) # recursively sort the left half
+    right = merge_sort(items[mid:], key) # recursively sort the right half
 
     merged = []
     i = 0
     j = 0
     while i < len(left) and j < len(right):
-        if key(left[i]) <= key(right[j]):
+        if key(left[i]) <= key(right[j]): #pick from left
             merged.append(left[i])
             i += 1
         else:
@@ -100,7 +100,7 @@ def merge_sort(items, key=lambda x: x):
     while j < len(right):
         merged.append(right[j])
         j += 1
-
+    # append any leftover element from left and right after merging
     return merged
     # raise NotImplementedError("Part 2: merge_sort")
 
@@ -117,14 +117,14 @@ def lower_bound(sorted_items, target, key=lambda x: x):
     lo = 0
     hi = len(sorted_items)
 
-    while lo < hi:
+    while lo < hi: #search range is between 0 and len(sorted_items)
         mid = (lo + hi) // 2
         if key(sorted_items[mid]) >= target:
-            hi = mid
+            hi = mid #set hi = mid since it could be answer or an earlier index
         else:
-            lo = mid + 1
+            lo = mid + 1 #otherwise set lo = mid +1
 
-    return lo
+    return lo #loop ends when lo = hi
     # raise NotImplementedError("Part 2: lower_bound")
 
 
@@ -145,20 +145,20 @@ class MinHeap:
         self._a = []          # the heap array
         self._count = 0       # insertion counter for tie-breaking
 
-    def __len__(self):
+    def __len__(self): #to check how many entries are there in the current list _a
         return len(self._a)
 
-    def push(self, priority, item):
+    def push(self, priority, item): 
         """Add an item. Append at the end, then 'bubble up'. O(log n)."""
         entry = (priority, self._count, item)
-        self._count += 1
-        self._a.append(entry)
+        self._count += 1     #increase count
+        self._a.append(entry)   #append at the end of the list
 
-        idx = len(self._a) - 1
+        idx = len(self._a) - 1 #move index to the next last place 
         while idx > 0:
-            parent = (idx - 1) // 2
-            if self._a[idx][:2] < self._a[parent][:2]:
-                self._a[idx], self._a[parent] = self._a[parent], self._a[idx]
+            parent = (idx - 1) // 2 #find the parent entry
+            if self._a[idx][:2] < self._a[parent][:2]:  #check for priority to determine whether it should come first or after
+                self._a[idx], self._a[parent] = self._a[parent], self._a[idx] #switch place between the parent and the index
                 idx = parent
             else:
                 break
@@ -168,9 +168,9 @@ class MinHeap:
         """Return (priority, item) with the smallest priority without removing it.
         Raise IndexError if the heap is empty. O(1)."""
         if not self._a:
-            raise IndexError("peek from empty heap")
+            raise IndexError("peek from empty heap") #check to see if the list is empty
         top = self._a[0]
-        return (top[0], top[2])
+        return (top[0], top[2]) #return the root entry in the list
         # raise NotImplementedError("Part 3: MinHeap.peek")
 
     def pop(self):
@@ -178,33 +178,33 @@ class MinHeap:
         Move the last entry to the top, then 'bubble down'.
         Raise IndexError if the heap is empty. O(log n)."""
         if not self._a:
-            raise IndexError("pop from empty heap")
+            raise IndexError("pop from empty heap") #empty list nothing to pop
 
         top = self._a[0]
-        result = (top[0], top[2])
-        last = self._a.pop()
+        result = (top[0], top[2]) #save top priority result to return at the end
+        last = self._a.pop() 
 
         if self._a:
-            self._a[0] = last
+            self._a[0] = last   
             idx = 0
-            n = len(self._a)
-            while True:
-                left = 2 * idx + 1
-                right = left + 1
+            n = len(self._a) #check if theres any item left in the list
+            while True: 
+                left = 2 * idx + 1 #left half
+                right = left + 1 #right half
                 smallest = idx
 
-                if left < n and self._a[left][:2] < self._a[smallest][:2]:
+                if left < n and self._a[left][:2] < self._a[smallest][:2]:  #if left child exists then set it to be smallest
                     smallest = left
-                if right < n and self._a[right][:2] < self._a[smallest][:2]:
+                if right < n and self._a[right][:2] < self._a[smallest][:2]:  #if right child exists then set it to be smallest
                     smallest = right
 
-                if smallest != idx:
+                if smallest != idx: #still making sure if its the smallest or not 
                     self._a[idx], self._a[smallest] = self._a[smallest], self._a[idx]
                     idx = smallest
                 else:
                     break
                     
-        return result
+        return result   
         # raise NotImplementedError("Part 3: MinHeap.pop")
 
 
